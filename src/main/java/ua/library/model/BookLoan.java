@@ -1,19 +1,18 @@
 package ua.library.model;
 
-import ua.common.BaseEntity;
 import ua.library.util.LibraryUtils;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class BookLoan extends BaseEntity {
+public class BookLoan {
 
     private final Book book;
     private final Reader reader;
     private final LocalDate issueDate;
     private final LocalDate dueDate;
     private LocalDate returnDate;
-    private String status;
+    private LoanStatus status;
 
     public BookLoan(
             Book book,
@@ -21,9 +20,8 @@ public class BookLoan extends BaseEntity {
             LocalDate issueDate,
             LocalDate dueDate,
             LocalDate returnDate,
-            String status
+            LoanStatus status
     ) {
-        super();
         this.book = LibraryUtils.requireNotNull(book, "Loan book");
         this.reader = LibraryUtils.requireNotNull(reader, "Loan reader");
         this.issueDate = LibraryUtils.validateIssueDate(issueDate);
@@ -52,17 +50,16 @@ public class BookLoan extends BaseEntity {
         return returnDate;
     }
 
-    public String getStatus() {
+    public LoanStatus getStatus() {
         return status;
     }
 
     public final void setReturnDate(LocalDate returnDate) {
-        this.returnDate =
-                LibraryUtils.validateReturnDate(returnDate, issueDate);
+        this.returnDate = LibraryUtils.validateReturnDate(returnDate, issueDate);
     }
 
-    public final void setStatus(String status) {
-        this.status = LibraryUtils.normalizeLoanStatus(status);
+    public final void setStatus(LoanStatus status) {
+        this.status = LibraryUtils.requireNotNull(status, "Loan status");
     }
 
     @Override
@@ -89,8 +86,7 @@ public class BookLoan extends BaseEntity {
                 + ", issueDate=" + issueDate
                 + ", dueDate=" + dueDate
                 + ", returnDate=" + returnDate
-                + ", status='" + status + '\''
-                + ", createdAt=" + createdAt
+                + ", status=" + status
                 + '}';
     }
 }

@@ -1,18 +1,13 @@
 package ua.library.util;
 
+import ua.library.model.BookGenre;
 import ua.library.model.BookLoan;
+import ua.library.model.LoanStatus;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Set;
 
 public final class LibraryUtils {
-
-    static final Set<String> GENRES =
-            Set.of("FICTION", "SCIENCE", "HISTORY", "BIOGRAPHY");
-
-    static final Set<String> LOAN_STATUSES =
-            Set.of("ACTIVE", "RETURNED", "OVERDUE");
 
     private LibraryUtils() {
     }
@@ -38,6 +33,7 @@ public final class LibraryUtils {
     ) {
         return ValidationHelper.requireInRange(value, min, max, fieldName);
     }
+
     public static String normalizeUppercase(String value) {
         return FormatHelper.normalize(
                 ValidationHelper.requireNotBlank(value, "Value")
@@ -49,6 +45,7 @@ public final class LibraryUtils {
                 ValidationHelper.requireNotBlank(value, "Email")
         );
     }
+
     public static LocalDate validateReaderBirthDate(LocalDate birthDate) {
         return ValidationHelper.requireMinimumAge(
                 birthDate, 14, "Reader birth date"
@@ -68,14 +65,21 @@ public final class LibraryUtils {
         );
     }
 
-    public static String normalizeGenre(String genre) {
-        return ValidationHelper.requireOneOf(genre, GENRES, "Genre");
+    public static String genreDescription(BookGenre genre) {
+        return switch (requireNotNull(genre, "Book genre")) {
+            case FICTION -> "Fiction";
+            case SCIENCE -> "Science";
+            case HISTORY -> "History";
+            case BIOGRAPHY -> "Biography";
+        };
     }
 
-    public static String normalizeLoanStatus(String status) {
-        return ValidationHelper.requireOneOf(
-                status, LOAN_STATUSES, "Loan status"
-        );
+    public static String availableAction(LoanStatus status) {
+        return switch (requireNotNull(status, "Loan status")) {
+            case ACTIVE -> "The book can be returned";
+            case RETURNED -> "The loan is complete";
+            case OVERDUE -> "The book must be returned immediately";
+        };
     }
 
     public static LocalDate validateIssueDate(LocalDate issueDate) {

@@ -1,0 +1,17 @@
+[
+  {"readerTicketNumber":"R-6001","fullName":"Olena Marchenko","birthDate":"2000-03-15"},
+  {"readerTicketNumber":"R-6002","fullName":"Andrii Melnyk","birthDate":"1998-07-24"},
+  {"readerTicketNumber":"R-6003","fullName":"Sofia Kovalenko","birthDate":"1995-02-10"},
+  {"readerTicketNumber":"R-6004","fullName":"Maksym Bondar","birthDate":"2001-11-30"},
+  {"readerTicketNumber":"R-6005","fullName":"Iryna Shevchenko","birthDate":"1989-06-18"},
+  {"readerTicketNumber":"R-6006","fullName":"Danylo Tkachenko","birthDate":"2003-04-05"},
+  {"readerTicketNumber":"R-6007","fullName":"Kateryna Boyko","birthDate":"1997-09-21"},
+  {"readerTicketNumber":"R-6008","fullName":"Mykhailo Kravets","birthDate":"1992-12-12"},
+  {"readerTicketNumber":"R-6009","fullName":"Nadiia Oliinyk","birthDate":"2004-08-03"},
+  {"readerTicketNumber":"R-6010","fullName":"Taras Hrytsenko","birthDate":"1990-01-27"},
+  {"readerTicketNumber":"R-6001","fullName":"Duplicate Reader","birthDate":"1999-03-15"},
+  {"readerTicketNumber":"X-6012","fullName":"Invalid Ticket","birthDate":"2000-01-01"},
+  {"readerTicketNumber":"R-6013","fullName":"   ","birthDate":"2000-01-01"},
+  {"readerTicketNumber":"R-6014","fullName":"A","birthDate":"2000-01-01"},
+  {"readerTicketNumber":"R-6015","fullName":"Future Reader","birthDate":"2027-01-01"}
+]

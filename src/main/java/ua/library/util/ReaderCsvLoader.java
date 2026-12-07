@@ -1,5 +1,9 @@
 package ua.library.util;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ua.library.model.Reader;
@@ -12,7 +16,10 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class ReaderCsvLoader {
 
@@ -21,6 +28,12 @@ public class ReaderCsvLoader {
 
     private static final String HEADER =
             "readerTicketNumber,fullName,birthDate";
+
+    private static final ValidatorFactory VALIDATOR_FACTORY =
+            Validation.buildDefaultValidatorFactory();
+
+    private static final Validator VALIDATOR =
+            VALIDATOR_FACTORY.getValidator();
 
     public List<Reader> load(Path path)
             throws IOException, InvalidDataException {
@@ -77,8 +90,10 @@ public class ReaderCsvLoader {
             );
         }
 
+        Reader reader;
+
         try {
-            return new Reader(
+            reader = new Reader(
                     fields[0].trim(),
                     fields[1].trim(),
                     LocalDate.parse(fields[2].trim())
@@ -90,5 +105,28 @@ public class ReaderCsvLoader {
                     exception
             );
         }
+
+        Set<ConstraintViolation<Reader>> violations =
+                VALIDATOR.validate(reader);
+
+        if (!violations.isEmpty()) {
+            String message = violations.stream()
+                    .sorted(Comparator.comparing(
+                            violation -> violation.getPropertyPath().toString()
+                    ))
+                    .map(violation -> violation.getPropertyPath()
+                            + ": " + violation.getMessage())
+                    .collect(Collectors.joining("; "));
+
+            IllegalArgumentException cause =
+                    new IllegalArgumentException(message);
+
+            throw new InvalidDataException(
+                    "Invalid data at line " + lineNumber + ": " + message,
+                    cause
+            );
+        }
+
+        return reader;
     }
 }

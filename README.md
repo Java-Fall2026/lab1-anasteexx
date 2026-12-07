@@ -67,3 +67,7 @@ application {
 ## Validation and Jackson
 
 The `Reader` and `Book` record constructors no longer repeat checks handled by Jakarta Validation annotations. Jackson creates each record through its canonical constructor, and `DataLoader` validates the resulting object so invalid entries can be rejected individually. The class-level book constraint checks the relationship between the publication year and the author's birth year.
+## Lab 7: REST API decisions
+
+Unknown JSON fields are rejected during deserialization and returned as HTTP 400. Unknown query parameters are ignored. Repository operations that check and change identities are synchronized, so concurrent requests cannot add the same identity twice; one request succeeds and the other receives HTTP 409. API errors are returned as JSON without exposing stack traces.
+

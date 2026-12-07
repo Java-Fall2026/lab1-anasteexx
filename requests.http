@@ -1,0 +1,93 @@
+@baseUrl = http://localhost:53882
+
+### Readers: list with sorting and pagination
+GET {{baseUrl}}/api/readers?sort=birthDate&order=ASC&limit=5&offset=0
+
+### Readers: search by name
+GET {{baseUrl}}/api/readers?name=Olena
+
+### Readers: group by birth decade
+GET {{baseUrl}}/api/readers/groups/birth-decade
+
+### Reader: find existing identity
+GET {{baseUrl}}/api/readers/R-6001
+
+### Reader: missing identity (404)
+GET {{baseUrl}}/api/readers/R-9999
+
+### Reader: create (201)
+POST {{baseUrl}}/api/readers
+Content-Type: application/json
+
+{
+  "readerTicketNumber": "R-7001",
+  "fullName": "Test Reader",
+  "birthDate": "2000-01-01"
+}
+
+### Reader: duplicate identity (409)
+POST {{baseUrl}}/api/readers
+Content-Type: application/json
+
+{
+  "readerTicketNumber": "R-7001",
+  "fullName": "Test Reader",
+  "birthDate": "2000-01-01"
+}
+
+### Reader: invalid data (400)
+POST {{baseUrl}}/api/readers
+Content-Type: application/json
+
+{
+  "readerTicketNumber": "bad",
+  "fullName": "",
+  "birthDate": "2000-01-01"
+}
+
+### Reader: malformed JSON (400)
+POST {{baseUrl}}/api/readers
+Content-Type: application/json
+
+{"readerTicketNumber":
+
+### Reader: unsupported content type (415)
+POST {{baseUrl}}/api/readers
+Content-Type: text/plain
+
+test
+
+### Reader: update (PUT)
+PUT {{baseUrl}}/api/readers/R-7001
+Content-Type: application/json
+
+{
+  "readerTicketNumber": "R-7001",
+  "fullName": "Updated Reader",
+  "birthDate": "2000-01-01"
+}
+
+### Reader: path and body identity mismatch (400)
+PUT {{baseUrl}}/api/readers/R-7001
+Content-Type: application/json
+
+{
+  "readerTicketNumber": "R-7002",
+  "fullName": "Wrong Identity",
+  "birthDate": "2000-01-01"
+}
+
+### Reader: delete (204)
+DELETE {{baseUrl}}/api/readers/R-7001
+
+### Unsupported method (405)
+PATCH {{baseUrl}}/api/readers
+
+### Books: list
+GET {{baseUrl}}/api/books
+
+### Books: group by genre
+GET {{baseUrl}}/api/books/groups/genre
+
+### Unknown route (404)
+GET {{baseUrl}}/api/unknown

@@ -44,7 +44,7 @@ public class GenericRepository<T> {
                 Objects.requireNonNull(extractor, "Extractor must not be null");
     }
 
-    public void add(T item) {
+    public synchronized void add(T item) {
         String identity = identityOf(item);
 
         if (items.containsKey(identity)) {
@@ -56,7 +56,7 @@ public class GenericRepository<T> {
         log.info("Added {} with identity {}", typeName, identity);
     }
 
-    public boolean addIfAbsent(T item) {
+    public synchronized boolean addIfAbsent(T item) {
         String identity = identityOf(item);
 
         if (items.containsKey(identity)) {
@@ -69,7 +69,7 @@ public class GenericRepository<T> {
         return true;
     }
 
-    public void addAll(Collection<? extends T> newItems) {
+    public synchronized void addAll(Collection<? extends T> newItems) {
         Objects.requireNonNull(newItems, "Items must not be null");
         Map<String, T> pendingItems = new LinkedHashMap<>();
 
@@ -89,7 +89,21 @@ public class GenericRepository<T> {
         log.info("Added {} {} items", pendingItems.size(), typeName);
     }
 
-    public boolean removeByIdentity(String identity) {
+    public synchronized boolean replace(T item) {
+        String identity = identityOf(item);
+
+        if (!items.containsKey(identity)) {
+            log.warn("{} with identity {} was not found for replacement",
+                    typeName, identity);
+            return false;
+        }
+
+        items.put(identity, item);
+        log.info("Replaced {} with identity {}", typeName, identity);
+        return true;
+    }
+
+    public synchronized boolean removeByIdentity(String identity) {
         requireIdentity(identity);
 
         if (items.remove(identity) == null) {
@@ -101,7 +115,7 @@ public class GenericRepository<T> {
         return true;
     }
 
-    public Optional<T> findByIdentity(String identity) {
+    public synchronized Optional<T> findByIdentity(String identity) {
         requireIdentity(identity);
         T item = items.get(identity);
 
@@ -114,19 +128,19 @@ public class GenericRepository<T> {
         return Optional.of(item);
     }
 
-    public List<T> findAll() {
+    public synchronized List<T> findAll() {
         return List.copyOf(items.values());
     }
 
-    public List<T> findAllSorted(Comparator<T> comparator) {
+    public synchronized List<T> findAllSorted(Comparator<T> comparator) {
         Objects.requireNonNull(comparator, "Comparator must not be null");
 
-        return items.values().stream()
+        return List.copyOf(items.values()).stream()
                 .sorted(comparator)
                 .toList();
     }
 
-    public List<T> findAllSortedByIdentity(SortOrder order) {
+    public synchronized List<T> findAllSortedByIdentity(SortOrder order) {
         Objects.requireNonNull(order, "Sort order must not be null");
 
         Comparator<Map.Entry<String, T>> comparator =
@@ -146,15 +160,15 @@ public class GenericRepository<T> {
         return result;
     }
 
-    public Stream<T> stream() {
-        return items.values().stream();
+    public synchronized Stream<T> stream() {
+        return List.copyOf(items.values()).stream();
     }
 
-    public int size() {
+    public synchronized int size() {
         return items.size();
     }
 
-    private String identityOf(T item) {
+    public String identityOf(T item) {
         try {
             if (item == null) {
                 throw new IllegalArgumentException("Item must not be null");

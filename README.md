@@ -61,3 +61,6 @@ application {
 | Елемент відсутній | 1700 | 3446800 |
 
 У пошуку першого елемента різниця майже непомітна: список знаходить його одразу. Для останнього елемента й відсутнього значення `Map` значно швидший, бо доступ за ключем не потребує перегляду всіх 100 000 записів, тоді як `List` проходить майже весь список. Час вимірювань може трохи змінюватися залежно від середовища запуску.
+### TreeSet and comparator
+
+`TreeSet` uses its comparator to determine both the order and whether elements are duplicates. In `Lab5Demo`, the comparator compares books only by genre, so two different books with the same genre compare as equal. Although their `equals` method returns `false`, the `TreeSet` keeps only one of them, so its size is 1. To keep both books, the comparator must also compare fields that distinguish them.

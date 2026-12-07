@@ -64,3 +64,6 @@ application {
 ### TreeSet and comparator
 
 `TreeSet` uses its comparator to determine both the order and whether elements are duplicates. In `Lab5Demo`, the comparator compares books only by genre, so two different books with the same genre compare as equal. Although their `equals` method returns `false`, the `TreeSet` keeps only one of them, so its size is 1. To keep both books, the comparator must also compare fields that distinguish them.
+## Validation and Jackson
+
+The `Reader` and `Book` record constructors no longer repeat checks handled by Jakarta Validation annotations. Jackson creates each record through its canonical constructor, and `DataLoader` validates the resulting object so invalid entries can be rejected individually. The class-level book constraint checks the relationship between the publication year and the author's birth year.

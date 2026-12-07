@@ -237,6 +237,7 @@ public class Main {
                 "Кількість позик у репозиторії: " + loanRepository.size()
         );
         Lab5Demo.run();
+        Lab6Demo.run();
 
         log.info("Library demonstration finished");
     }

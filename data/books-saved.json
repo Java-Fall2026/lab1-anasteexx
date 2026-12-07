@@ -1,0 +1,111 @@
+[ {
+  "isbn" : "ISBN-701",
+  "title" : "Java Fundamentals",
+  "author" : {
+    "authorCode" : "A-701",
+    "name" : "Ada Lovelace",
+    "birthYear" : 1815
+  },
+  "genre" : "FICTION",
+  "publishedYear" : 2020
+}, {
+  "isbn" : "ISBN-702",
+  "title" : "Clean Code",
+  "author" : {
+    "authorCode" : "A-702",
+    "name" : "Robert Martin",
+    "birthYear" : 1952
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2008
+}, {
+  "isbn" : "ISBN-703",
+  "title" : "Data Structures",
+  "author" : {
+    "authorCode" : "A-703",
+    "name" : "Barbara Liskov",
+    "birthYear" : 1939
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2015
+}, {
+  "isbn" : "ISBN-704",
+  "title" : "History of Libraries",
+  "author" : {
+    "authorCode" : "A-704",
+    "name" : "Mary Beard",
+    "birthYear" : 1955
+  },
+  "genre" : "HISTORY",
+  "publishedYear" : 2018
+}, {
+  "isbn" : "ISBN-705",
+  "title" : "Science Today",
+  "author" : {
+    "authorCode" : "A-705",
+    "name" : "Carl Sagan",
+    "birthYear" : 1934
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2021
+}, {
+  "isbn" : "ISBN-706",
+  "title" : "Fictional Worlds",
+  "author" : {
+    "authorCode" : "A-706",
+    "name" : "Ursula Le Guin",
+    "birthYear" : 1929
+  },
+  "genre" : "FICTION",
+  "publishedYear" : 2019
+}, {
+  "isbn" : "ISBN-707",
+  "title" : "Modern Java",
+  "author" : {
+    "authorCode" : "A-707",
+    "name" : "Joshua Bloch",
+    "birthYear" : 1961
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2022
+}, {
+  "isbn" : "ISBN-708",
+  "title" : "The Story",
+  "author" : {
+    "authorCode" : "A-708",
+    "name" : "Toni Morrison",
+    "birthYear" : 1931
+  },
+  "genre" : "BIOGRAPHY",
+  "publishedYear" : 2012
+}, {
+  "isbn" : "ISBN-709",
+  "title" : "Algorithms",
+  "author" : {
+    "authorCode" : "A-709",
+    "name" : "Donald Knuth",
+    "birthYear" : 1938
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2000
+}, {
+  "isbn" : "ISBN-710",
+  "title" : "Library Science",
+  "author" : {
+    "authorCode" : "A-710",
+    "name" : "Jorge Luis Borges",
+    "birthYear" : 1899
+  },
+  "genre" : "HISTORY",
+  "publishedYear" : 2024
+}, {
+  "isbn" : "ISBN-900",
+  "title" : "Saved Demonstration Book",
+  "author" : {
+    "authorCode" : "A-900",
+    "name" : "Demo Author",
+    "birthYear" : 1980
+  },
+  "genre" : "SCIENCE",
+  "publishedYear" : 2020
+} ]

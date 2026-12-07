@@ -1,0 +1,6 @@
+readerTicketNumber,fullName,birthDate
+R-3001,Olena Marchenko,2000-03-15
+R-3002,Andrii Melnyk,1998-07-24
+R-3003,No Birth Date
+R-3004,Invalid Date,not-a-date
+R-3005,Young Reader,2015-05-01

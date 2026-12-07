@@ -8,6 +8,8 @@ import ua.library.model.BookGenre;
 import ua.library.model.BookLoan;
 import ua.library.model.LoanStatus;
 import ua.library.model.Reader;
+import ua.library.repository.DuplicateIdentityException;
+import ua.library.repository.GenericRepository;
 import ua.library.util.InvalidDataException;
 import ua.library.util.LibraryUtils;
 import ua.library.util.ReaderCsvLoader;
@@ -74,13 +76,25 @@ public class Main {
 
         ReaderCsvLoader loader = new ReaderCsvLoader();
 
+        GenericRepository<Reader> readerRepository =
+                new GenericRepository<>(
+                        Reader.class,
+                        Reader::readerTicketNumber
+                );
+
         try {
             List<Reader> loadedReaders =
                     loader.load(Path.of("data", "readers.csv"));
 
             System.out.println("Читачі, завантажені з CSV:");
             loadedReaders.forEach(System.out::println);
-            log.info("Reader CSV loaded successfully");
+
+            for (Reader csvReader : loadedReaders) {
+                boolean added = readerRepository.addIfAbsent(csvReader);
+                System.out.println("Читача з CSV додано: " + added);
+            }
+
+            log.info("Reader CSV loaded into repository");
         } catch (IOException | InvalidDataException exception) {
             System.out.println(
                     "Не вдалося прочитати CSV: " + exception.getMessage()
@@ -96,6 +110,47 @@ public class Main {
             );
             log.info("Missing file exception was handled");
         }
+
+        System.out.println(
+                "Читача R-3001 знайдено: "
+                        + readerRepository.findByIdentity("R-3001").isPresent()
+        );
+        System.out.println(
+                "Читача R-9999 знайдено: "
+                        + readerRepository.findByIdentity("R-9999").isPresent()
+        );
+
+        try {
+            readerRepository.add(
+                    Reader.of(
+                            "R-3001", "Duplicate Reader", today.minusYears(20)
+                    )
+            );
+        } catch (DuplicateIdentityException exception) {
+            System.out.println(
+                    "Дублікат через add: " + exception.getMessage()
+            );
+        }
+
+        System.out.println(
+                "Дублікат через addIfAbsent: "
+                        + readerRepository.addIfAbsent(
+                        Reader.of(
+                                "R-3001",
+                                "Duplicate Reader",
+                                today.minusYears(20)
+                        )
+                )
+        );
+
+        System.out.println(
+                "Видалення наявного читача: "
+                        + readerRepository.removeByIdentity("R-3002")
+        );
+        System.out.println(
+                "Видалення відсутнього читача: "
+                        + readerRepository.removeByIdentity("R-9999")
+        );
 
         showError("Некоректний запис Reader: ", () ->
                 new Reader("R-2001", "Young Reader", today.minusYears(13))
@@ -129,10 +184,14 @@ public class Main {
 
         System.out.println("Позика: " + loan);
         System.out.println("Тривалість позики: " + LibraryUtils.loanDays(loan));
-        System.out.println("Днів прострочення: " + LibraryUtils.overdueDays(loan));
+        System.out.println(
+                "Днів прострочення: " + LibraryUtils.overdueDays(loan)
+        );
 
         System.out.println("reader == sameReader: " + (reader == sameReader));
-        System.out.println("reader.equals(sameReader): " + reader.equals(sameReader));
+        System.out.println(
+                "reader.equals(sameReader): " + reader.equals(sameReader)
+        );
         System.out.println("Хеш-код reader: " + reader.hashCode());
         System.out.println("Хеш-код sameReader: " + sameReader.hashCode());
         System.out.println("loan.equals(sameLoan): " + loan.equals(sameLoan));
@@ -143,6 +202,40 @@ public class Main {
         System.out.println("Record Reader: " + reader);
         System.out.println("Record Author: " + author);
         System.out.println("Record Book: " + book);
+
+        GenericRepository<Author> authorRepository =
+                new GenericRepository<>(
+                        Author.class,
+                        Author::authorCode
+                );
+        authorRepository.add(author);
+        System.out.println(
+                "Автора знайдено: "
+                        + authorRepository.findByIdentity("A-101").isPresent()
+        );
+
+        GenericRepository<Book> bookRepository =
+                new GenericRepository<>(
+                        Book.class,
+                        Book::isbn
+                );
+        bookRepository.add(book);
+        System.out.println(
+                "Книгу знайдено: "
+                        + bookRepository.findByIdentity("ISBN-100").isPresent()
+        );
+
+        GenericRepository<BookLoan> loanRepository =
+                new GenericRepository<>(
+                        BookLoan.class,
+                        item -> item.getBook().isbn() + "|"
+                                + item.getReader().readerTicketNumber() + "|"
+                                + item.getIssueDate()
+                );
+        loanRepository.add(loan);
+        System.out.println(
+                "Кількість позик у репозиторії: " + loanRepository.size()
+        );
 
         log.info("Library demonstration finished");
     }
